@@ -1,0 +1,11 @@
+"serie","series","region","data","n_total","n_na_raw","n_na_pre_gam","n_na_post_gam","n_structural_zero","n_imputed_gam","n_filled_total","pct_structural_zero","pct_imputed_gam","pct_filled_total"
+"valpo_cons_bupa","VR-HC","Valparaíso","Consultations",789,150,7,0,143,7,150,18.12,0.89,19.01
+"stgo_cons_bupa","MR-HC","Santiago","Consultations",789,57,5,0,52,5,57,6.59,0.63,7.22
+"valpo_cons_inte","VR-OMC","Valparaíso","Consultations",789,26,11,0,15,11,26,1.9,1.39,3.3
+"stgo_cons_inte1","MR-High-complexity OMC","Santiago","Consultations",789,17,7,0,10,7,17,1.27,0.89,2.15
+"stgo_cons_inte2","MR-Standard OMC","Santiago","Consultations",789,17,7,0,10,7,17,1.27,0.89,2.15
+"valpo_diag_bupa","VR-HC","Valparaíso","Diagnoses",789,150,7,0,143,7,150,18.12,0.89,19.01
+"stgo_diag_bupa","MR-HC","Santiago","Diagnoses",789,57,5,0,52,5,57,6.59,0.63,7.22
+"valpo_diag_inte","VR-OMC","Valparaíso","Diagnoses",789,26,11,0,15,11,26,1.9,1.39,3.3
+"stgo_diag_inte1","MR-High-complexity OMC","Santiago","Diagnoses",789,17,7,0,10,7,17,1.27,0.89,2.15
+"stgo_diag_inte2","MR-Standard OMC","Santiago","Diagnoses",789,17,7,0,10,7,17,1.27,0.89,2.15

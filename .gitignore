@@ -1,0 +1,28 @@
+# R and RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+
+# Data: confidential, never tracked (only the folder structure and data/README.md)
+data/**
+!data/README.md
+!data/*/
+!data/*/.gitkeep
+
+# Local project folders (not shared)
+private/
+paper/
+references/
+slides/
+
+# Generated Word files and TIFF figures
+results/**/*.docx
+*.tif
+*.tiff
+
+# System and temporary files
+.DS_Store
+*.zip
+~$*
