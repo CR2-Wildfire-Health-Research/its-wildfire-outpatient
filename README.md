@@ -6,7 +6,7 @@ Part of [CR2 Wildfire Health Research](https://github.com/CR2-Wildfire-Health-Re
 
 ## Authors
 
-Karla Yohannessen<sup>1,2</sup>, Estela Blanco<sup>2,3,\*</sup>, Ismael Bravo<sup>2,3,4,5</sup>, Francisca Vásquez-Estay<sup>1,2</sup>, Valentina Aguayo<sup>2,4,5</sup>, Nimsi Pastén F.<sup>1,2</sup>, Hernán Salgado<sup>6</sup>, Tarik Benmarhnia<sup>7,8</sup>
+Karla Yohannessen<sup>1,2,\*</sup>, Estela Blanco<sup>2,3</sup>, Ismael Bravo<sup>2,3,4,5</sup>, Francisca Vásquez-Estay<sup>1,2</sup>, Valentina Aguayo<sup>2,4,5</sup>, Nimsi Pastén F.<sup>1,2</sup>, Hernán Salgado<sup>6</sup>, Tarik Benmarhnia<sup>7,8</sup>
 
 <sup>1</sup> Escuela de Salud Pública, Facultad de Medicina, Universidad de Chile, Santiago, Chile
 
@@ -24,7 +24,7 @@ Karla Yohannessen<sup>1,2</sup>, Estela Blanco<sup>2,3,\*</sup>, Ismael Bravo<su
 
 <sup>8</sup> Inserm, University of Rennes, EHESP, Irset (Institut de Recherche en Santé, Environnement et Travail), UMR-S 1085, Rennes, France
 
-<sup>\*</sup> Corresponding author: Estela Blanco (estela.blanco@uc.cl)
+<sup>\*</sup> Corresponding author: Karla Yohannessen (karla.yohannessen@uchile.cl)
 
 ## Overview
 
