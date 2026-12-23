@@ -129,9 +129,10 @@ COL_OUTCOME <- c(
 )
 
 NOTE_OUTCOMES <- paste0(
-  "Consultations: face-to-face scheduled outpatient consultations (adult: > 15 years; ",
-  "pediatric: 0\u201315 years). Diagnoses: consultations with a respiratory (ICD-10 chapter X) ",
-  "or circulatory (chapter IX) diagnosis."
+  "Consultations: face-to-face scheduled outpatient consultations; adult and pediatric ",
+  "consultations are those of adult and pediatric specialties. Diagnoses: respiratory ",
+  "(ICD-10 chapter X) and circulatory (chapter IX) diagnoses; adult: 15 years or more, ",
+  "pediatric: 0\u201314 years."
 )
 NOTE_SERIES <- paste0(
   "VR: Valpara\u00edso Region; MR: Metropolitan Region (Santiago); HC: hospital center; ",
@@ -146,6 +147,7 @@ NOTE_SERIES <- paste0(
 MINUS <- "\u2212"
 
 fmt_num <- function(x, d = 1) {
+  x <- round(x, d) + 0  # avoids "-0.0"
   out <- formatC(x, format = "f", digits = d, big.mark = ",")
   out[is.na(x)] <- "-"
   sub("^-(?=[0-9])", MINUS, out, perl = TRUE)
@@ -164,7 +166,8 @@ lab_date_long <- function(d) paste(day(d), format(d, "%B %Y"))
 date_span <- function(from, to) {
   if (from == to) return(lab_date_long(from))
   if (year(from) != year(to)) return(paste(lab_date_long(from), "to", lab_date_long(to)))
-  paste0(lab_day(from), " to ", lab_date_long(to))
+  if (month(from) == month(to)) return(paste0(day(from), "\u2013", lab_date_long(to)))
+  paste0(day(from), " ", format(from, "%B"), " to ", lab_date_long(to))
 }
 
 period_note <- function(dates) {

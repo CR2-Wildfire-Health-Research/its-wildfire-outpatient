@@ -1,6 +1,6 @@
 # Data
 
-The healthcare data are confidential records of a private healthcare network and are not shared. The code expects the files below; the other folders are created by the scripts.
+The healthcare data are confidential records of a private healthcare network and are not shared. The PM2.5 series are public and are included. The code expects the files below; the other folders are created by the scripts.
 
 ```text
 data/
@@ -37,3 +37,7 @@ Days without records are missing (`NA`); `04_daily-counts.R` writes its output i
 ### Both cases
 
 **`feriados.csv`**: Chilean public holidays, with a column `fecha` (`yyyy-mm-dd`).
+
+### PM2.5 (script 09, public data, included in the repository)
+
+**`pm25_vina.csv`** and **`pm25_santiago.csv`**: daily PM2.5 concentration (µg/m³) from the National Air Quality Information System (SINCA, https://sinca.mma.gob.cl), stations Viña del Mar (Valparaíso Region) and Parque O'Higgins (Santiago, Metropolitan Region). SINCA export format: `FECHA (YYMMDD)`, `HORA (HHMM)`, `Registros validados`, `Registros preliminares` and `Registros no validados`, separated by `;` with decimal comma. Script 09 uses the validated value and, when missing, the preliminary and then the non-validated value.

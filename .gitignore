@@ -10,6 +10,9 @@ data/**
 !data/README.md
 !data/*/
 !data/*/.gitkeep
+# Public PM2.5 series (SINCA) are tracked
+!data/raw/pm25_vina.csv
+!data/raw/pm25_santiago.csv
 
 # Local project folders (not shared)
 private/

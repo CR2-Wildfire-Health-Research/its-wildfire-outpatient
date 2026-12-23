@@ -35,7 +35,7 @@ The February 2024 megafire in the Valparaíso Region (2–5 February) was the mo
 
 **Data:** daily anonymized face-to-face scheduled consultations and their ICD-10 diagnoses, 2 January 2023 to 28 February 2025 (7,834,704 consultations). Telemedicine, imaging, laboratory and non-physician care were excluded.
 
-**Outcomes:** total, adult (15 years or more) and pediatric (0–14 years) consultations, and consultations with respiratory (ICD-10 chapter X) or circulatory (chapter IX) diagnoses.
+**Outcomes:** total, adult and pediatric consultations (consultations of adult and pediatric specialties), and consultations with respiratory (ICD-10 chapter X) or circulatory (chapter IX) diagnoses (adult: 15 years or more, pediatric: 0–14 years).
 
 **Model:** negative binomial regression for each series, with a linear trend, day of the week, month, a *pulse* indicator (days 0–6 after the event, acute effect) and a *post* indicator (days 0–30, sub-acute effect), with Newey-West standard errors (lag 7). Effects are reported as percent change and as the cumulative number of consultations against a counterfactual without the event. Structural zeros on non-operational days were filled and the remaining missing days were imputed with a quasi-Poisson GAM.
 
@@ -184,12 +184,41 @@ The February 2024 megafire in the Valparaíso Region (2–5 February) was the mo
 
 </details>
 
+## Paper figures
+
+Made by `09_paper-figures-tables.R` (Figure 1 was made in QGIS).
+
+**Figure 1. Study area**
+
+<img src="results/figures/09_paper-figures-tables/Figure_1_study_area.png" width="800">
+
+**Figure 2. Daily PM2.5, January and February 2024**
+
+<img src="results/figures/09_paper-figures-tables/Figure_2.png" width="800">
+
+**Figure 3. Observed and expected total consultations**
+
+<img src="results/figures/09_paper-figures-tables/Figure_3.png" width="100%">
+
+**Figure 4. Relative impacts by type of consultation and diagnosis**
+
+<img src="results/figures/09_paper-figures-tables/Figure_4.png" width="100%">
+
+**Figure S1. Adult and pediatric consultations**
+
+<img src="results/figures/09_paper-figures-tables/Figure_S1.png" width="100%">
+
+**Figure S2. Respiratory and circulatory diagnoses**
+
+<img src="results/figures/09_paper-figures-tables/Figure_S2.png" width="100%">
+
 ## Repository structure
 
 The analysis has two stages:
 
 1. **From the patient-level records to the daily counts (01–04):** cleaning, descriptive analysis of the consultations and diagnoses, and construction of the daily counts by facility.
 2. **From the daily counts to the ITS (05–08):** series by facility group, descriptive analysis of the daily counts, imputation of missing days and ITS models.
+3. **Paper figures and tables (09):** built from the results of 03, 05, 07 and 08, plus the public PM2.5 series.
 
 ```text
 its-wildfire-outpatient/
@@ -203,8 +232,9 @@ its-wildfire-outpatient/
 │   ├── 06_descriptive-counts.R   descriptive tables and figures of the daily counts
 │   ├── 07_imputation.R           structural zeros and GAM imputation
 │   ├── 08_its.R                  ITS models, tables and figures
+│   ├── 09_paper-figures-tables.R figures and tables of the paper
 │   └── functions/                data preparation (data_prep.R) and ITS model (its.R)
-├── data/                         not shared (see data/README.md)
+├── data/                         not shared, except the public PM2.5 series (see data/README.md)
 │   ├── raw/
 │   ├── processed/
 │   └── output/
@@ -217,7 +247,7 @@ Each script starts with a header that describes its purpose, the scripts it requ
 
 ## Data
 
-The data are records of a private healthcare network and contain confidential patient information, so they are not shared. Facility and patient identifiers were anonymized before the analysis. See [`data/README.md`](data/README.md) for the files the code expects.
+The data are records of a private healthcare network and contain confidential patient information, so they are not shared. The daily PM2.5 series of the National Air Quality Information System (SINCA) are public and are included in `data/raw/`. Facility and patient identifiers were anonymized before the analysis. See [`data/README.md`](data/README.md) for the files the code expects.
 
 The study protocol and the secondary use of administrative data were approved by the Ethics Committee of the healthcare network.
 
@@ -228,7 +258,7 @@ Install the packages:
 ```r
 install.packages(c("data.table", "dplyr", "ggplot2", "lubridate", "purrr", "readr",
                    "readxl", "scales", "stringr", "tidyr", "tibble", "flextable", "officer", "magrittr",
-                   "mgcv", "MASS", "sandwich", "webshot2"))
+                   "mgcv", "MASS", "sandwich", "webshot2", "patchwork"))
 ```
 
 Open the R project at the repository root and run the scripts in order. With the patient-level records the whole pipeline runs; with only the daily count files (`valpo_cont.RData` and `stgo_cont.RData`), it starts at `05_prepare-series.R`. Running each script in its own R session (from a terminal) frees the memory between scripts:
@@ -251,8 +281,9 @@ done
 | `06_descriptive-counts.R` | `counts_T1_series_summary`: summary of each series<br>`counts_T2_event_windows`: daily mean by window around the event<br>`counts_T3_day_of_week`: daily mean by day of the week | `counts_F1`: daily series<br>`counts_F2`: zoom around the event<br>`counts_F3`: mean by time window<br>`counts_F4`: day of the week<br>`counts_F5`: monthly mean<br>(F1–F5: one version for consultations and one for diagnoses)<br>`counts_F6`: distribution by year<br>`counts_F7`: 2023 and 2024 by month<br>`counts_F8`: specialty groups<br>`counts_F9`: diagnoses by age group |
 | `07_imputation.R` | `missing_T1_missing_days`: structural zeros and GAM imputation by series<br>`imputation_summary.csv`: numeric version | |
 | `08_its.R` | `its_T1_percent_change`: % change of the pulse and post terms<br>`its_T2_cumulative_change`: cumulative change over 7 and 31 days<br>`its_T3_model_summary`: days, mean, θ and Ljung-Box test<br>`its_estimates.csv`: all estimates, numeric (paper Tables S3–S5) | `its_F1`: observed and counterfactual, consultations<br>`its_F2`: observed and counterfactual, diagnoses<br>(F1 and F2: all groups, and one version per region, `_VR` and `_MR`)<br>`its_F3`: % change by term |
+| `09_paper-figures-tables.R` | `Table_S1`: daily demand by center<br>`Table_S2`: characteristics of the consultations<br>`Table_S3`: impacts on total consultations<br>`Table_S4`: relative impacts by type<br>`Table_S5`: absolute impacts by type<br>`Table_S6`: days filled in the series | `Figure_1_study_area`: study area map (made in QGIS, static file)<br>`Figure_2`: daily PM2.5, January and February 2024<br>`Figure_3`: observed and expected total consultations<br>`Figure_4`: relative impacts by type<br>`Figure_S1`: adult and pediatric consultations<br>`Figure_S2`: respiratory and circulatory diagnoses |
 
-Scripts 03, 06, 07 and 08 also write one Word file with all their tables (`cases_tables.docx`, `counts_tables.docx`, `missing_tables.docx`, `its_tables.docx`).
+Scripts 03, 06, 07, 08 and 09 also write one Word file with all their tables (`cases_tables.docx`, `counts_tables.docx`, `missing_tables.docx`, `its_tables.docx`, `paper_tables.docx`). Script 03 also saves `data/processed/03_paper_inputs.RData` (consultations by age group and characteristics by center), used by 09.
 
 ## Citation
 

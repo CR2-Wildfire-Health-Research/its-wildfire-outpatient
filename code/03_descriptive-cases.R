@@ -12,6 +12,10 @@
 # Outputs:  results/tables/03_descriptive-cases/   T1-T9 (.csv and .docx) and a
 #                                                   .docx with all the tables
 #           results/figures/03_descriptive-cases/  F1-F10
+#           data/processed/03_paper_inputs.RData   daily consultations by age
+#                                                   group and characteristics by
+#                                                   facility group (paper tables
+#                                                   S1 and S2, 09_paper-figures-tables.R)
 # ==============================================================================
 
 source("code/00_settings.R")
@@ -198,6 +202,30 @@ rm(cons_v, cons_s, diag_v, diag_s); gc()
 
 cons[, year := year(fecha)]
 diag[, year := year(fecha)]
+
+# --- Inputs of the paper tables S1 and S2 (09_paper-figures-tables.R) ---------
+# Small aggregated files, so that 09 does not load the patient-level data.
+# Age groups by the age of the patient: adult 15 years or more, pediatric 0-14.
+paper_daily_age <- cons[, .(total     = .N,
+                            adult     = sum(age >= 15, na.rm = TRUE),
+                            pediatric = sum(age <  15, na.rm = TRUE)),
+                        by = .(series, fecha)]
+paper_chars <- cons[, .(consultations = .N,
+                        patients      = uniqueN(patient),
+                        age_mean      = mean(age, na.rm = TRUE),
+                        age_sd        = sd(age, na.rm = TRUE),
+                        adult         = sum(age >= 15, na.rm = TRUE),
+                        pediatric     = sum(age <  15, na.rm = TRUE),
+                        women         = sum(sex == SEX_LV[1]),
+                        men           = sum(sex == SEX_LV[2]),
+                        sex_other     = sum(sex == SEX_LV[3]),
+                        fonasa        = sum(insurance == INSURANCE_LV[1]),
+                        isapre        = sum(insurance == INSURANCE_LV[2]),
+                        ins_other     = sum(insurance == INSURANCE_LV[3]),
+                        ins_missing   = sum(insurance == INSURANCE_LV[4])),
+                    by = series]
+save(paper_daily_age, paper_chars, file = file.path(DIR_PROCESSED, "03_paper_inputs.RData"))
+message("Saved: ", file.path(DIR_PROCESSED, "03_paper_inputs.RData"))
 
 PERIOD   <- period_note(cons$fecha)
 NOTE_CONS <- paste0(
