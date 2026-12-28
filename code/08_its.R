@@ -19,11 +19,12 @@
 #           data type, with one its_nb() result per outcome)
 #           results/tables/08_its/   its_estimates.csv (all estimates,
 #                                     numeric) and T1-T3 (.csv and .docx)
-#           results/figures/08_its/  F1-F3 (F1 and F2 also by region: _VR, _MR)
+#           results/figures/08_its/  F1-F4 (F1 and F2 also by region: _VR, _MR)
 # ==============================================================================
 
 source("code/00_settings.R")
 source("code/functions/its.R")
+library(patchwork)
 load(file.path(DIR_PROCESSED, "07_data_imputed.RData"))
 
 TAB_DIR <- out_dir(DIR_TABLES,  "08_its")
@@ -427,3 +428,41 @@ p3 <- ggplot(f3, aes(x = pct_change, y = series, color = outcome)) +
   theme(strip.text.y = element_text(angle = 0, hjust = 0))
 
 save_fig(p3, FIG_DIR, "its_F3_percent_change", width = 11, height = 10)
+
+# --- F4: cumulative change (n) by window, facility group and outcome ---------
+# Same layout as F3. One row of panels per outcome, each with its own x axis
+# (counts differ a lot between outcomes), stacked with patchwork.
+f4 <- its_estimates %>%
+  mutate(series = factor(series, levels = rev(SERIES_LABELS)),
+         window = factor(unname(CUM_LABELS[parameter]), levels = CUM_LABELS),
+         sig    = cumulative_ci_low > 0 | cumulative_ci_high < 0)
+
+f4_row <- function(o, last) {
+  ggplot(filter(f4, outcome == o), aes(x = cumulative_n, y = series, color = outcome)) +
+    geom_vline(xintercept = 0, color = "grey35", linewidth = 0.4) +
+    geom_linerange(aes(xmin = cumulative_ci_low, xmax = cumulative_ci_high), linewidth = 0.6) +
+    geom_point(aes(shape = sig), size = 2, fill = "white", stroke = 0.8) +
+    geom_text(aes(label = fmt_n(cumulative_n)), vjust = -0.9, size = 2.3, color = "grey20") +
+    facet_grid(outcome ~ window, scales = "free_x",
+               labeller = labeller(outcome = label_wrap_gen(14))) +
+    scale_color_manual(values = COL_OUTCOME, guide = "none") +
+    scale_shape_manual(values = c(`TRUE` = 16, `FALSE` = 21), guide = "none") +
+    scale_x_continuous(labels = fmt_n, breaks = scales::breaks_pretty(n = 4)) +
+    labs(x = if (last) "Cumulative change, n (95% CI)" else NULL, y = NULL) +
+    theme_cr2() +
+    theme(strip.text.y = element_text(angle = 0, hjust = 0),
+          strip.text.x = if (o == levels(f4$outcome)[1]) element_text() else element_blank())
+}
+
+f4_outcomes <- intersect(levels(f4$outcome), unique(as.character(f4$outcome)))
+p4 <- wrap_plots(imap(f4_outcomes, ~ f4_row(.x, .y == length(f4_outcomes))), ncol = 1) +
+  plot_annotation(
+    title = "Cumulative change in daily counts after the megafire",
+    subtitle = "Valpara\u00edso Region (VR) and Metropolitan Region (MR)",
+    caption = paste(str_wrap(str_split(fig_caption(
+      paste0("Point: cumulative difference between the fitted and the expected counts without the ",
+             "megafire; line: 95% CI by parametric simulation (2,000 draws). Filled point: the 95% CI excludes 0."),
+      "The x axis differs between rows."), "\n")[[1]], width = 11 * 17), collapse = "\n"),
+    theme = theme_cr2())
+
+save_fig(p4, FIG_DIR, "its_F4_cumulative_change", width = 11, height = 10)
